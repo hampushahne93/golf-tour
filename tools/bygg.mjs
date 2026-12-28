@@ -1,0 +1,1 @@
+import { build } from 'esbuild'; await build({ entryPoints: ['src/main.js'], bundle: true, minify: !process.argv.includes('dev'), format: 'esm', outfile: 'public/app.js', loader: { '.json': 'json' }, logLevel: 'warning' });

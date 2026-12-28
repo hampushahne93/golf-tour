@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Golf på Gustavsvik</title>
+<meta name="claude:search" content="Golfspel i 3D på 18 hål vid Gustavsvik i Örebro. Välj klubba, kraft, skruv och höjd och slå med en svingmätare. Spela själv, mot datorn eller med vänner online. Realistisk grafik med skog, vatten och vind, scorekort och minikarta.">
+<meta property="og:title" content="Golf på Gustavsvik"><meta property="og:image" content="/assets/dela.jpg"><meta property="og:description" content="18 hål i 3D. Spela själv, mot datorn eller med polarna.">
+<link rel="icon" href="assets/ikon.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Golfbanan"></canvas>
+<div id="load"><h1>Golf</h1><p>Klipper gräset på Gustavsvik…</p><div class="bar"><i id="lb"></i></div></div>
+<section id="menu" hidden>
+  <header><h1>Golf</h1><p>Gustavsvik i Örebro, 18 hål</p></header>
+  <div id="home">
+    <label class="f">Ditt namn<input id="name" maxlength="14" autocomplete="off" placeholder="Skriv ditt namn"></label>
+    <div class="f">Din golfare<div id="looks"></div></div>
+    <button id="bsolo" class="go">Spela själv eller mot datorn</button>
+    <button id="bonline">Skapa runda online</button>
+    <form id="fjoin"><input id="code" maxlength="5" placeholder="Kod från en polare" aria-label="Kod" autocomplete="off"><button>Gå med</button></form>
+    <p id="msg" role="status"></p>
+    <p class="fine">Hål, längder och par följer den riktiga banan. Spelet är hemgjort och har inget med klubben att göra. Kartdata: © OpenStreetMaps bidragsgivare. Figurer: Microsoft Rocketbox.</p>
+  </div>
+  <div id="lobby" hidden>
+    <div id="inv"><span>Bjud in polarna</span><b id="lcode"></b><button id="bcopy">Kopiera länk</button></div>
+    <ul id="plist"></ul>
+    <div id="bots" class="row"><span>Lägg till datorspelare</span><button data-l="1">Lätt</button><button data-l="2">Medel</button><button data-l="3">Svår</button></div>
+    <div class="f">Runda<div class="seg" id="sr"></div></div><div class="two"><div class="f">Utslag<div class="seg" id="st"></div></div><div class="f">Vind<div class="seg" id="sw"></div></div></div>
+    <button id="bstart" class="go">Starta rundan</button><button id="bleave" class="text">Lämna</button>
+  </div>
+</section>
+<div id="hud" hidden>
+  <div id="hole"><b id="hn"></b><div><span id="hp"></span><span id="hl"></span></div><em id="hs"></em></div>
+  <ol id="board"></ol>
+  <div id="tools"><button id="tcard" title="Scorekort (Tab)">Scorekort</button><button id="tgreen" title="Titta på greenen (G)">Se greenen</button><button id="tset" title="Inställningar">Meny</button></div>
+  <div id="wind"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46"/><g id="wa"><path d="M0-34 L15 8 L0 0 L-15 8Z"/><path class="t" d="M0 2V34"/></g></svg><div><b id="wv"></b><span id="wt"></span></div></div>
+  <canvas id="map" title="Klicka för att sikta"></canvas>
+  <div id="info"><div><small>Till flaggan</small><b id="dpin"></b></div><div><small>Höjd</small><b id="dh"></b></div><div><small>Ligger i</small><b id="dl"></b></div></div>
+  <div id="shot">
+    <div id="club"><button id="cp" aria-label="Längre klubba">‹</button><button id="cn"><b></b><span></span></button><button id="cm" aria-label="Kortare klubba">›</button></div>
+    <div class="seg" id="types"></div>
+    <div id="sl"><label><span><i>Draw</i><b id="vs"></b><i>Fade</i></span><input id="shape" type="range" min="-100" max="100" value="0" aria-label="Skruv, draw till fade"></label><label><span><i>Låg</i><b id="vh"></b><i>Hög</i></span><input id="high" type="range" min="-100" max="100" value="0" aria-label="Bollhöjd"></label><label><span><i>Rullar</i><b id="vb"></b><i>Backspinn</i></span><input id="spin" type="range" min="-100" max="100" value="0" aria-label="Spinn"></label></div>
+  </div>
+  <div id="meter"><div id="mt"><i id="mz"></i><i id="mp"></i><i id="ma"></i><i id="mk"></i><i id="ms"></i></div><div id="ml"></div><button id="hit" class="go">Svinga</button></div>
+  <p id="tip"></p><div id="fly"><b></b><span></span></div>
+  <div id="big" role="status"></div><p id="dead"></p>
+  <form id="chat"><div id="cl"></div><input id="ci" maxlength="160" placeholder="Skriv till polarna" aria-label="Chatta" autocomplete="off"></form>
+</div>
+<div id="clubs" class="sheet" hidden></div>
+<div id="card" class="sheet" hidden></div>
+<div id="opts" class="sheet" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "golf",
+  "version": "1.0.0",
+  "description": "Golf i 3D på Gustavsvik i Örebro – själv, mot datorn eller med polare online",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server/index.js", "test": "node test/fysik.mjs && node test/online.mjs", "bundle": "node tools/bygg.mjs" },
+  "dependencies": { "ws": "^8.18.0" },
+  "devDependencies": { "esbuild": "^0.25.0", "pngjs": "^7.0.0", "three": "^0.188.0" }
+}
